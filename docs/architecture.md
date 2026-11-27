@@ -1,0 +1,2 @@
+# Privacy boundary
+The browser owns the assessment and optional offline domain list. A loopback server serves fixed application assets, enumerates approved installed OCR languages and processes explicitly submitted grayscale pixels with local Tesseract. The scanner never contacts a submitted hostname. There is no history database or account. The export contains finding categories and guidance only.

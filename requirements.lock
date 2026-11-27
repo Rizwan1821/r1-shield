@@ -1,0 +1,1 @@
+# No third-party Python packages. Local image OCR additionally needs Tesseract 5 and selected traineddata.

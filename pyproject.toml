@@ -1,0 +1,6 @@
+[project]
+name = "r1-shield"
+version = "0.1.0"
+description = "Private English, Telugu and Hindi fraud-risk review"
+requires-python = ">=3.11"
+dependencies = []
