@@ -1,0 +1,16 @@
+name: Verify privacy and detection
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m py_compile shield.py
+      - run: python3 -m unittest discover -s tests -v
+      - run: node --check web/app.js && node --test tests/engine.test.js
+      - run: node scripts/evaluate.js
