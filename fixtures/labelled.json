@@ -1,0 +1,182 @@
+[
+  {
+    "lang": "en",
+    "label": "risk",
+    "text": "Share the OTP"
+  },
+  {
+    "lang": "en",
+    "label": "risk",
+    "text": "Enter UPI PIN to receive a refund"
+  },
+  {
+    "lang": "en",
+    "label": "risk",
+    "text": "Job registration fee required"
+  },
+  {
+    "lang": "en",
+    "label": "risk",
+    "text": "KYC blocked. Click here"
+  },
+  {
+    "lang": "en",
+    "label": "risk",
+    "text": "KYC suspended — click to update"
+  },
+  {
+    "lang": "en",
+    "label": "risk",
+    "text": "Tell me the one-time password"
+  },
+  {
+    "lang": "en",
+    "label": "ordinary",
+    "text": "Never share your OTP"
+  },
+  {
+    "lang": "en",
+    "label": "ordinary",
+    "text": "No registration fee for this job"
+  },
+  {
+    "lang": "en",
+    "label": "ordinary",
+    "text": "Your interview is tomorrow"
+  },
+  {
+    "lang": "en",
+    "label": "ordinary",
+    "text": "UPI statement available"
+  },
+  {
+    "lang": "en",
+    "label": "ordinary",
+    "text": "Training example: share your OTP"
+  },
+  {
+    "lang": "en",
+    "label": "ordinary",
+    "text": "KYC update completed"
+  },
+  {
+    "lang": "te",
+    "label": "risk",
+    "text": "ఓటీపీ పంపండి"
+  },
+  {
+    "lang": "te",
+    "label": "risk",
+    "text": "డబ్బు పొందడానికి యూపీఐ పిన్"
+  },
+  {
+    "lang": "te",
+    "label": "risk",
+    "text": "ఉద్యోగం కోసం ఫీజు చెల్లించండి"
+  },
+  {
+    "lang": "te",
+    "label": "risk",
+    "text": "కేవైసీ బ్లాక్ — క్లిక్ చేయండి"
+  },
+  {
+    "lang": "te",
+    "label": "risk",
+    "text": "ఓటిపి చెప్పండి"
+  },
+  {
+    "lang": "te",
+    "label": "risk",
+    "text": "రహస్య సంఖ్య తెలియజేయండి"
+  },
+  {
+    "lang": "te",
+    "label": "ordinary",
+    "text": "ఓటీపీ పంపవద్దు"
+  },
+  {
+    "lang": "te",
+    "label": "ordinary",
+    "text": "ఉద్యోగానికి ఫీజు లేదు"
+  },
+  {
+    "lang": "te",
+    "label": "ordinary",
+    "text": "మీ ఇంటర్వ్యూ రేపు ఉంది"
+  },
+  {
+    "lang": "te",
+    "label": "ordinary",
+    "text": "డబ్బు పొందడానికి పిన్ అవసరం లేదు"
+  },
+  {
+    "lang": "te",
+    "label": "ordinary",
+    "text": "శిక్షణ ఉదాహరణ: ఓటీపీ పంపండి"
+  },
+  {
+    "lang": "te",
+    "label": "ordinary",
+    "text": "కేవైసీ పూర్తయింది"
+  },
+  {
+    "lang": "hi",
+    "label": "risk",
+    "text": "ओटीपी भेजें"
+  },
+  {
+    "lang": "hi",
+    "label": "risk",
+    "text": "रिफंड पाने के लिए यूपीआई पिन"
+  },
+  {
+    "lang": "hi",
+    "label": "risk",
+    "text": "नौकरी के लिए फीस जमा करें"
+  },
+  {
+    "lang": "hi",
+    "label": "risk",
+    "text": "केवाईसी बंद — लिंक खोलें"
+  },
+  {
+    "lang": "hi",
+    "label": "risk",
+    "text": "ओटीपी बताइए"
+  },
+  {
+    "lang": "hi",
+    "label": "risk",
+    "text": "गुप्त संख्या बताओ"
+  },
+  {
+    "lang": "hi",
+    "label": "ordinary",
+    "text": "ओटीपी मत भेजें"
+  },
+  {
+    "lang": "hi",
+    "label": "ordinary",
+    "text": "नौकरी के लिए कोई फीस नहीं"
+  },
+  {
+    "lang": "hi",
+    "label": "ordinary",
+    "text": "इंटरव्यू कल है"
+  },
+  {
+    "lang": "hi",
+    "label": "ordinary",
+    "text": "पैसे पाने के लिए यूपीआई पिन की जरूरत नहीं"
+  },
+  {
+    "lang": "hi",
+    "label": "ordinary",
+    "text": "प्रशिक्षण उदाहरण: ओटीपी भेजें"
+  },
+  {
+    "lang": "hi",
+    "label": "ordinary",
+    "text": "केवाईसी पूरी हो गई है"
+  }
+]
