@@ -2,7 +2,9 @@
 
 Check a suspicious message in English, తెలుగు or हिन्दी. Paste text or read a PNG on the same computer, correct any OCR errors, and choose the language of the explanation. Each matched indicator points to the line that triggered it and gives a protective action.
 
-![Telugu assessment of a synthetic screenshot](screenshots/telugu-review.png)
+![Telugu review of a typed synthetic OTP request](screenshots/telugu-review.png)
+
+The [Hindi mobile capture](screenshots/hindi-mobile.png) runs the same typed request. Both identify the matching line. The localized explanation is separate from the source language and the capture does not depend on OCR.
 
 ### Run locally
 
