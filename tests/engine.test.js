@@ -48,3 +48,26 @@ test("copy is complete for every supported language",()=>{
     a.deepEqual(Object.keys(c.rules).sort(),Object.keys(C.en.rules).sort());
   }
 });
+test("header comparison is local, conservative and excludes the body",()=>{
+  const input="From: Person <private@sender.example>\r\nReply-To:\r\n user@other.example\r\n\r\nHello";
+  const report=E.assess(input);
+  a.deepEqual(report.items,[{id:"reply",line:2}]);
+  a.ok(!JSON.stringify(report).includes("private"));
+  for(const msg of ["From: x@one.example\nReply-To: Y@ONE.EXAMPLE",
+    "From: x@one.example\n\nReply-To: y@else.example",
+    "From: x@one.example\nReply-To: x@two.example, y@two.example",
+    "From: x@one.example\nFrom: y@one.example\nReply-To: x@two.example"]){
+    a.deepEqual(E.assess(msg).items,[]);
+  }
+});
+test("link structure warnings omit secrets and preserve reputation uncertainty",()=>{
+  const report=E.assess("https://name:private@other.example/path\nhttps://p\u0430y.example/");
+  a.deepEqual(report.items,[{id:"userinfo",line:1},{id:"mixed",line:2}]);
+  a.equal(report.links[0].status,"unknown");
+  a.deepEqual(E.assess("https://δοκιμή.example/ https://one.example/path@foo").items,[]);
+  for(const lang of Object.keys(C)){
+    const summary=E.summary(report,lang,C);
+    a.ok(!summary.includes("private")&&!summary.includes("other.example"));
+    a.ok(summary.includes(C[lang].rules.mixed[0]));
+  }
+});
