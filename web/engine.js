@@ -40,9 +40,42 @@ const ShieldEngine=(()=>{
     const values=data.domains.map(normalizeDomain);if(values.includes(null))throw Error("list");
     return {source:data.source.trim(),date:data.date,domains:new Set(values)};
   }
+  // Compare only simple, unambiguous mailbox headers in the initial block.
+  function replyMismatch(lines){
+    const fields=[];
+    for(const [i,line] of lines.entries()){
+      if(!line.trim())break;
+      if(/^[ \t]/.test(line)&&fields.length){fields[fields.length-1].value+=" "+line.trim();continue;}
+      const pair=/^([A-Za-z0-9-]{1,60}):[ \t]*(.*)$/.exec(line);
+      if(!pair)return null;
+      fields.push({key:pair[1].toLowerCase(),value:pair[2],line:i+1});
+    }
+    function mailbox(key){
+      const hits=fields.filter(f=>f.key===key);
+      if(hits.length!==1)return null;
+      const value=hits[0].value.trim();
+      const angle=/^[^<>@,]*<([^<>]+)>$/.exec(value);
+      const address=/^[^@<>,\s]+@([A-Za-z0-9.-]+)$/.exec(angle?angle[1]:value);
+      return address?{domain:normalizeDomain(address[1]),line:hits[0].line}:null;
+    }
+    const from=mailbox("from"),reply=mailbox("reply-to");
+    return from?.domain&&reply?.domain&&from.domain!==reply.domain?reply.line:null;
+  }
+  function mixedHost(raw){
+    const authority=raw.replace(/^https?:\/\//i,"").split(/[\/\\?#]/,1)[0];
+    const name=authority.slice(authority.lastIndexOf("@")+1).split(":")[0];
+    return name.split(/[.\u3002\uff0e\uff61]/).some(part=>
+      /\p{Script=Latin}/u.test(part)&&/[\p{Script=Cyrillic}\p{Script=Greek}]/u.test(part));
+  }
+
   function assess(text,feed=null,now=new Date()){
     if(typeof text!=="string"||text.length>12000||!text.trim())throw Error("text");
     const items=[],lines=text.split(/\r\n?|\n/),found=new Set(),links=[];
+    function warn(id,line){
+      if(!found.has(id)){items.push({id,line});found.add(id);}
+    }
+    const mismatch=replyMismatch(lines);
+    if(mismatch)warn("reply",mismatch);
     for(const [index,raw] of lines.entries()){
       const clauses=raw.split(/[!?;।|]|\.(?:\s+|$)|,\s*(?:but|however)\s+|\s+(?:but|लेकिन|కానీ)\s+/i);
       for(const part of clauses){
@@ -54,7 +87,12 @@ const ShieldEngine=(()=>{
         }
       }
       for(const m of raw.matchAll(/https?:\/\/[^\s<>"']{1,2048}/gi)){
-        try{const host=normalizeDomain(new URL(m[0].replace(/[),.;!?]+$/,"")).hostname);
+        try{
+          const candidate=m[0].replace(/[),.;!?]+$/,"");
+          const url=new URL(candidate);
+          if(url.username||url.password)warn("userinfo",index+1);
+          if(mixedHost(candidate))warn("mixed",index+1);
+          const host=normalizeDomain(url.hostname);
           if(host&&!links.some(l=>l.host===host)&&links.length<20){
             const stale=feed&&(now-new Date(feed.date+"T00:00:00Z"))>30*864e5;
             const status=!feed?"unknown":stale?"stale":feed.domains.has(host)?"listed":"unlisted";

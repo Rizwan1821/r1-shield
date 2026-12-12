@@ -25,3 +25,9 @@ The browser checks four combinations of indicators involving OTP requests, UPI P
 **Reporting.** India’s official portal is https://cybercrime.gov.in/. If money has been lost, contact the bank through a known official channel and call 1930. The app does not submit an incident. Sources: [Government of India](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287674) and [RBI](https://www.rbi.org.in/scripts/FS_PressRelease.aspx?prid=53185).
 
 [Deployment](docs/deployment.md) · [Tests and fixture results](docs/testing.md) · [Data flow](docs/architecture.md) · [Security](SECURITY.md). MIT. AI-assisted implementation and translations; regional copy awaits independent native-speaker review.
+
+### Local link and mail checks
+
+Paste an authorized plain-text header block starting with a header line. Shield compares one simple From mailbox with one Reply-To mailbox and stops at the first blank line. Different domains are common for support desks and mailing lists. Complex addresses, encoded headers and duplicates may be skipped. These checks do not authenticate mail.
+
+Link text is parsed locally, without navigation. The review highlights credentials before @ and a single label mixing Latin characters with Cyrillic or Greek characters. Legitimate names can mix scripts. Punycode-only lookalikes and other scripts can go undetected. Exports omit addresses and message content.
