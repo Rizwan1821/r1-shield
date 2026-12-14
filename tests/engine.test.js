@@ -71,3 +71,20 @@ test("link structure warnings omit secrets and preserve reputation uncertainty",
     a.ok(summary.includes(C[lang].rules.mixed[0]));
   }
 });
+
+test("a full link preview must not hide a later exact list match",()=>{
+  const preview=Array.from({length:20},(_,i)=>"https://site"+i+".example");
+  const text=[...preview,"https://listed.example/private","https://listed.example/again"].join("\n");
+  const result=E.assess(text,E.list(data,now),now);
+  a.equal(result.links.length,20);
+  a.deepEqual(result.items,[{id:"domain",line:21}]);
+  a.equal(result.level,"review");
+  a.ok(result.links.some(l=>l.host==="listed.example"&&l.status==="listed"&&l.line===21));
+  a.ok(!JSON.stringify(result).includes("private"));
+  const stale=E.list({...data,date:"2024-01-01"},now);
+  for(const feed of [null,stale]){
+    const report=E.assess(text,feed,now);
+    a.deepEqual(report.items,[]);
+    a.equal(report.links.length,20);
+  }
+});

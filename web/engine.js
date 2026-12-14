@@ -74,6 +74,7 @@ const ShieldEngine=(()=>{
     function warn(id,line){
       if(!found.has(id)){items.push({id,line});found.add(id);}
     }
+    const stale=feed&&(now-new Date(feed.date+"T00:00:00Z"))>30*864e5;
     const mismatch=replyMismatch(lines);
     if(mismatch)warn("reply",mismatch);
     for(const [index,raw] of lines.entries()){
@@ -93,12 +94,19 @@ const ShieldEngine=(()=>{
           if(url.username||url.password)warn("userinfo",index+1);
           if(mixedHost(candidate))warn("mixed",index+1);
           const host=normalizeDomain(url.hostname);
-          if(host&&!links.some(l=>l.host===host)&&links.length<20){
-            const stale=feed&&(now-new Date(feed.date+"T00:00:00Z"))>30*864e5;
-            const status=!feed?"unknown":stale?"stale":feed.domains.has(host)?"listed":"unlisted";
-            links.push({host,status,line:index+1});
-            if(status==="listed"&&!found.has("domain")){items.push({id:"domain",line:index+1});found.add("domain");}
+          if(!host)continue;
+          const status=!feed?"unknown":stale?"stale":feed.domains.has(host)?"listed":"unlisted";
+          // Keep checking even when the display is full. Prefer listed hosts
+          // over unlisted ones while preserving the first occurrence of each.
+          if(status==="listed")warn("domain",index+1);
+          if(links.some(l=>l.host===host))continue;
+          if(links.length===20){
+            if(status!=="listed")continue;
+            const replace=links.map(l=>l.status).lastIndexOf("unlisted");
+            if(replace<0)continue;
+            links.splice(replace,1);
           }
+          links.push({host,status,line:index+1});
         }catch{/* An invalid candidate has no trustworthy hostname. */}
       }
     }

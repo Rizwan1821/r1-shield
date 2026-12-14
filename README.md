@@ -18,7 +18,7 @@ Open the full local URL printed in the terminal. On Windows use `py -3 shield.py
 
 The browser checks four combinations of indicators involving OTP requests, UPI PINs to receive money, recruitment fees and KYC pressure. Selected negated warnings are recognized. These narrow rules miss paraphrases and can flag quoted or educational material. A result cannot identify a sender or establish fraud.
 
-**Link checks** parse up to 20 distinct hostnames, without navigating to them. Optionally load a trusted JSON list with `source`, UTC `date` (YYYY-MM-DD), and `domains`. Only exact hostnames match. Lists older than 30 days are labelled stale. The bundled .example fixture demonstrates the schema; it contains no real reputation intelligence. There is no live commercial threat feed.
+**Link checks** check recognized HTTP and HTTPS links without navigating to them. The preview shows up to 20 distinct hostnames and prioritizes exact matches from a current list. A match beyond the first 20 still triggers a warning. Optionally load a trusted JSON list with `source`, UTC `date` (YYYY-MM-DD), and `domains`. Only exact hostnames match. Lists older than 30 days are labelled stale. The bundled .example fixture demonstrates the schema; it contains no real reputation intelligence. There is no live commercial threat feed.
 
 **Screenshot OCR** is optional. Install Tesseract 5 and the language pack for the image. The UI lists only available languages from eng/hin/tel. A selected PNG is decoded in the browser; a button sends grayscale pixels to the local OCR process. Review the output before checking. English OCR was executed. Telugu and Hindi typed assessment and UI rendering were exercised; their OCR packs were unavailable in the test environment.
 
