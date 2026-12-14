@@ -88,3 +88,17 @@ test("a full link preview must not hide a later exact list match",()=>{
     a.equal(report.links.length,20);
   }
 });
+
+test("independent review rejects overlap and reports only row numbers",()=>{
+  const {evaluate}=require("../scripts/evaluate.js");
+  const ordinary={lang:"en",label:"ordinary",text:"Synthetic reminder 42"};
+  const risk={lang:"en",label:"risk",text:"Synthetic indirect request 43"};
+  const result=evaluate([ordinary,risk],true);
+  a.deepEqual(result.en.misses,[{kind:"fn",row:2}]);
+  a.ok(!JSON.stringify(result).includes("Synthetic"));
+  for(const rows of [[],[ordinary],[ordinary,{...risk,lang:"hi"}],
+    [ordinary,{...risk,text:"  SHARE   the OTP "}],[ordinary,{...risk,text:ordinary.text}],
+    [ordinary,{...risk,label:"unknown"}],[ordinary,{...risk,source:"extra"}]]){
+    a.throws(()=>evaluate(rows,true));
+  }
+});
